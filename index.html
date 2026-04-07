@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>أخبار كرة القدم المتطورة</title>
+<style>
+body {font-family: Arial; background:#0f172a; color:white; margin:0;}
+header {background:#1c2541; padding:20px; text-align:center;}
+header h1{margin:0;}
+nav {background:#020617; text-align:center; padding:12px 0;}
+nav button{margin:0 10px; padding:8px 15px; border:none; border-radius:8px; background:#22c55e; color:black; cursor:pointer;}
+nav button:hover{background:#16a34a;}
+.search-box{text-align:center; margin:15px;}
+.search-box input{padding:10px; width:80%; max-width:400px; border-radius:8px; border:none;}
+.news{display:flex; flex-wrap:wrap; gap:20px; justify-content:center; padding-bottom:50px;}
+.card{background:#1e293b; width:300px; border-radius:12px; overflow:hidden; transition:0.3s;}
+.card:hover{transform:scale(1.05);}
+.card img{width:100%; height:170px; object-fit:cover;}
+.card h3{padding:10px;}
+.card p{padding:0 10px 10px 10px; font-size:0.9em; color:#cbd5e1;}
+.card iframe{width:100%; height:170px; border:none;}
+.card a{display:block; margin:10px; text-align:center; background:#22c55e; color:black; padding:10px; border-radius:8px; font-weight:bold;}
+.card a:hover{background:#16a34a;}
+footer{background:#0d1117; text-align:center; padding:15px;}
+</style>
+</head>
+<body>
+
+<header><h1>📰 أحدث أخبار كرة القدم</h1></header>
+
+<nav>
+<button onclick="fetchNews('football')">عام</button>
+<button onclick="fetchNews('Premier League')">إنجليزي</button>
+<button onclick="fetchNews('La Liga')">إسباني</button>
+<button onclick="fetchNews('Serie A')">إيطالي</button>
+</nav>
+
+<div class="search-box">
+<input type="text" id="searchQuery" placeholder="ابحث عن خبر...">
+</div>
+
+<div class="news" id="newsContainer"></div>
+
+<footer>© 2026 Ramos Football News</footer>
+
+<script>
+const apiKey = "28c2b4e6508c446ca4db3c0db2d61402";
+const newsContainer = document.getElementById("newsContainer");
+const searchInput = document.getElementById("searchQuery");
+let refreshInterval;
+
+async function fetchNews(query="football"){
+    clearInterval(refreshInterval);
+    newsContainer.innerHTML="جاري التحميل...";
+    try{
+        let url=`https://newsapi.org/v2/everything?q=${encodeURIComponent(query)}&language=
